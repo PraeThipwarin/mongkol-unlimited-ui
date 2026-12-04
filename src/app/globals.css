@@ -1,26 +1,483 @@
 @import "tailwindcss";
 
+@theme {
+  /* Surfaces: dark theme values only from the approved palette */
+  --color-night: #131209;
+  --color-surface: #1f1f1f;
+  --color-surface-raised: #272727;
+  --color-line: #313131;
+
+  /* Text */
+  --color-ink: #f5f2ea;
+  --color-muted: #9b968b;
+
+  /* Accent */
+  --color-gold: #d9a93d;
+  --color-gold-soft: #ebcb7c;
+
+  /* Status tones: muted naturals so they read on the night surface */
+  --color-jade: #8db89a;
+  --color-clay: #d09a82;
+  --color-amber: #e3bd74;
+  --color-input: #181712;
+
+  --font-sans: var(--font-geist), var(--font-thai), ui-sans-serif, system-ui,
+    sans-serif;
+
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   Text styles (single source of truth, per the design system)
+   --------------------------------------------------------------- */
+
+.heading-1,
+.heading-2,
+.heading-3,
+.heading-4,
+.heading-5,
+.heading-6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.heading-1 {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+
+.heading-2 {
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.01em;
+}
+
+.heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: 0;
+}
+
+.heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: 0;
+}
+
+.title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
+
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.body-1,
+.body-2,
+.body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.body-1 {
+  font-weight: 600;
+}
+
+.body-2 {
+  font-weight: 500;
+}
+
+.body-3 {
+  font-weight: 400;
+}
+
+.body-4,
+.body-5,
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.body-4 {
+  font-weight: 600;
+}
+
+.body-5 {
+  font-weight: 500;
+}
+
+.body-6 {
+  font-weight: 400;
+}
+
+.button-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/* Smaller screens step down to the closest scale step and keep its line height */
+@media (max-width: 640px) {
+  .heading-1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  .heading-2 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .heading-3 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .heading-4 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Scroll reveals: transform and opacity only
+   --------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease-base),
+    transform 700ms var(--ease-base);
+}
+
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: opacity 300ms var(--ease-base);
+  }
+}
+
+/* Tagline reveal: each word moves from muted to full tone in reading order */
+.tagline-word {
+  color: rgba(245, 242, 234, 0.28);
+  transition: color 600ms var(--ease-base);
+}
+
+.tagline-word[data-active="true"] {
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagline-word {
+    color: var(--color-ink);
+    transition: none;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: none;
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Native disclosure marker removed, icon handles the state */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary {
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------
+   App UI primitives (mobile first)
+   --------------------------------------------------------------- */
+
+.card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-input);
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  transition: border-color 300ms var(--ease-base);
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-muted) 70%, transparent);
+}
+
+textarea.input {
+  min-height: 5.5rem;
+  line-height: 1.5rem;
+}
+
+.input:focus {
+  border-color: var(--color-gold);
+  outline: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: 9999px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background-color 300ms var(--ease-base),
+    border-color 300ms var(--ease-base),
+    color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-gold-soft);
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.btn-ghost {
+  color: var(--color-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--color-ink);
+}
+
+.btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition:
+    background-color 300ms var(--ease-base),
+    border-color 300ms var(--ease-base),
+    color 300ms var(--ease-base);
+}
+
+.chip:hover {
+  color: var(--color-ink);
+}
+
+.chip[data-active="true"] {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sticky-action {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 4.25rem);
+  z-index: 40;
+}
+
+@media (min-width: 768px) {
+  .sticky-action {
+    bottom: 1rem;
+    inset-inline: auto;
+    right: 1rem;
+    max-width: 24rem;
+  }
 }

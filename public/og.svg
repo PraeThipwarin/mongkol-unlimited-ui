@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="มงคล(ไม่)จำกัด">
+  <rect width="1200" height="630" fill="#131209"/>
+  <circle cx="1080" cy="120" r="180" fill="#1F1F1F"/>
+  <circle cx="112" cy="560" r="120" fill="#1F1F1F"/>
+  <g fill="#D9A93D" transform="translate(80 92)">
+    <circle cx="24" cy="24" r="22" fill="none" stroke="#D9A93D" stroke-width="2"/>
+    <path d="M24 6 32 16 48 24 32 32 24 42 16 32 0 24 16 16Z"/>
+  </g>
+  <text x="148" y="130" fill="#F5F2EA" font-family="Noto Sans Thai, sans-serif" font-size="34" font-weight="600">มงคล(ไม่)จำกัด</text>
+  <text x="80" y="290" fill="#F5F2EA" font-family="Noto Sans Thai, sans-serif" font-size="76" font-weight="600">ดวงดีไม่ต้องรอฤกษ์</text>
+  <text x="80" y="380" fill="#F5F2EA" font-family="Noto Sans Thai, sans-serif" font-size="76" font-weight="600">เริ่มได้ทุกวัน</text>
+  <text x="80" y="460" fill="#9B968B" font-family="Noto Sans Thai, sans-serif" font-size="30">รวมหมอดู ผู้ทำพิธี และของมงคลไว้ในที่เดียว</text>
+  <rect x="80" y="510" width="230" height="56" rx="28" fill="#D9A93D"/>
+  <text x="116" y="547" fill="#131209" font-family="Noto Sans Thai, sans-serif" font-size="26" font-weight="600">เริ่มดูดวงฟรี</text>
+</svg>
